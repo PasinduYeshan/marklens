@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- First release on the VS Code Marketplace and Open VSX, as `yeshandev.marklens`. No functional changes from 0.2.0.
+
 ## 0.2.0
 
 First public release.

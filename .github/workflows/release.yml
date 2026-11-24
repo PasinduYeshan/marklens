@@ -38,10 +38,16 @@ jobs:
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" ./*.vsix --title "MarkLens ${GITHUB_REF_NAME}" --notes-file notes.md
+        # Re-running the workflow (e.g. after adding a token) updates the existing release.
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" ./*.vsix --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" ./*.vsix --title "MarkLens ${GITHUB_REF_NAME}" --notes-file notes.md
+          fi
       - name: Publish to the VS Code Marketplace
         if: env.VSCE_PAT != ''
-        run: npx vsce publish --packagePath ./*.vsix
+        run: npx vsce publish --packagePath ./*.vsix --skip-duplicate
       - name: Publish to Open VSX
         if: env.OVSX_PAT != ''
-        run: npx ovsx publish ./*.vsix -p "$OVSX_PAT"
+        run: npx ovsx publish ./*.vsix -p "$OVSX_PAT" --skip-duplicate

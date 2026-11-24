@@ -2,8 +2,8 @@
   "name": "marklens",
   "displayName": "MarkLens",
   "description": "A better way to read, explore, and navigate Markdown.",
-  "version": "0.2.0",
-  "publisher": "marklens",
+  "version": "0.2.1",
+  "publisher": "yeshandev",
   "license": "MIT",
   "repository": {
     "type": "git",
