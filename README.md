@@ -37,12 +37,12 @@ MarkLens is a Markdown reader for VS Code, built for long technical documents: a
 
 | To | Do this |
 | --- | --- |
-| Preview the file you're editing | Click the preview icon in the editor title, or press `⌘K ⌥V` / `Ctrl+K Alt+V` |
+| Preview the file you're editing | Click the MarkLens icon in the editor title, or press `⌘K ⌥V` / `Ctrl+K Alt+V` |
 | Read a file without opening it | Right-click it in the Explorer › **Open in MarkLens Reader** |
 | Keep a preview on one document | Click the pin in the preview's title bar |
 | Open a link in a new pinned preview | `⌘`/`Ctrl`+click it, or middle-click |
 | Edit what you're reading | `⌘E` / `Ctrl+E`, or the pencil. The reader becomes VS Code's Markdown Editor (or the text editor) in the same tab; `⌘E` or the book icon switches back |
-| Read a file you're editing | Click the book icon in the editor title |
+| Read a file you're editing | `⌥`/`Alt`+click the MarkLens icon in the editor title |
 | Jump to the source from a side preview | Click **Open Source** in the title bar |
 
 ## Keyboard

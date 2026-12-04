@@ -3,7 +3,8 @@
 !dist/webview/**
 !media/icon.png
 !media/tab-icon-*.svg
-!README.md
+!media/marklens-*.svg
+!MARKETPLACE.md
 !CHANGELOG.md
 !LICENSE
 !package.json

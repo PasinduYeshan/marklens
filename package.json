@@ -2,7 +2,7 @@
   "name": "marklens-reader",
   "displayName": "MarkLens Reader",
   "description": "A better way to read, explore, and navigate Markdown.",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "publisher": "yeshandev",
   "license": "MIT",
   "repository": {
@@ -71,7 +71,10 @@
         "command": "marklens.openPreviewToSide",
         "title": "Open Preview to the Side",
         "category": "MarkLens",
-        "icon": "$(open-preview)"
+        "icon": {
+          "light": "media/marklens-light.svg",
+          "dark": "media/marklens-dark.svg"
+        }
       },
       {
         "command": "marklens.openPreview",
@@ -150,7 +153,7 @@
       "editor/title": [
         {
           "command": "marklens.read",
-          "when": "(editorLangId == markdown && !notebookEditorFocused) || activeCustomEditorId == vscode.markdown.editor",
+          "when": "(editorLangId == markdown && marklens.editingFromReader && !notebookEditorFocused) || activeCustomEditorId == vscode.markdown.editor",
           "group": "navigation@9"
         },
         {
@@ -161,7 +164,8 @@
         {
           "command": "marklens.openPreviewToSide",
           "when": "editorLangId == markdown && !notebookEditorFocused",
-          "group": "navigation@10"
+          "group": "navigation@10",
+          "alt": "marklens.openReader"
         },
         {
           "command": "marklens.openSource",
@@ -433,7 +437,7 @@
     "typecheck": "tsc --noEmit -p .",
     "test": "vitest run",
     "dev": "node esbuild.mjs && node dev/serve.mjs",
-    "package": "npm run clean && node esbuild.mjs --production && vsce package --no-dependencies",
+    "package": "npm run clean && node esbuild.mjs --production && vsce package --no-dependencies --readme-path MARKETPLACE.md",
     "vscode:prepublish": "npm run clean && node esbuild.mjs --production",
     "test:vscode": "node esbuild.mjs && esbuild test/integration/suite.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/test/suite.js --log-level=warning && node test/integration/runTest.mjs",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""

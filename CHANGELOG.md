@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4
+
+- The editor title of a Markdown file has a MarkLens button, in place of the generic preview icon. Click it to preview to the side; `⌥`/`Alt`+click it to open the reader. The book icon now shows only when you're editing a document you opened in the reader.
+- A shorter Marketplace page with a demo.
+
 ## 0.2.3
 
 - First release on the VS Code Marketplace, as **MarkLens Reader** with the ID `yeshandev.marklens-reader`. The Marketplace needs both to be unique, and another extension already uses "MarkLens" and `marklens`. Commands, settings and the reader itself are still called MarkLens.

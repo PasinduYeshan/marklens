@@ -2,6 +2,8 @@
 
 The extension ID is `yeshandev.marklens-reader` (publisher `yeshandev`) and its display name is **MarkLens Reader**. The Marketplace requires both the `name` and the `displayName` in `package.json` to be unique across all publishers, and another extension already uses `marklens` and "MarkLens". If `vsce publish` says an extension "already exists in the Marketplace", one of the two is taken.
 
+The Marketplace page (the Overview tab) comes from `MARKETPLACE.md`, which `npm run package` passes to `vsce --readme-path`; `README.md` is the GitHub page and isn't packaged. Keep `MARKETPLACE.md` short, and use absolute `https://raw.githubusercontent.com/…/main/…` URLs for its images, so they have to be pushed to `main` before the release. The demo GIF is `media/screenshots/demo.gif`.
+
 Pushing a tag `vX.Y.Z` that matches the `version` in `package.json` runs [release.yml](../.github/workflows/release.yml). The workflow:
 
 1. Type-checks, runs the unit tests and builds the VSIX.
