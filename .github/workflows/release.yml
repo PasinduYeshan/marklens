@@ -1,23 +1,39 @@
 name: Release
 
-# Push a tag like v0.2.0 (matching package.json) to build the VSIX, attach it to a
-# GitHub release, and publish to the VS Code Marketplace and Open VSX when their
-# tokens are configured as repository secrets (VSCE_PAT, OVSX_PAT).
+# Push a tag like v0.2.1 (matching package.json) to build the VSIX and attach it to a
+# GitHub release. To publish an existing tag again, run this workflow by hand
+# (Actions › Release › Run workflow) with that tag.
+#
+# Store publishing:
+# - VS Code Marketplace: Trusted Publishing (no token). Add a policy for this repo and
+#   workflow (release.yml) on the publisher page, then set the repository variable
+#   MARKETPLACE_TRUSTED_PUBLISHING to true. A VSCE_PAT secret also works.
+# - Open VSX: when the OVSX_PAT secret is set.
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to release, e.g. v0.2.1
+        required: true
 
 permissions:
   contents: write
+  id-token: write # Marketplace Trusted Publishing (OIDC)
 
 jobs:
   release:
     runs-on: ubuntu-latest
     env:
+      TAG: ${{ inputs.tag || github.ref_name }}
       VSCE_PAT: ${{ secrets.VSCE_PAT }}
       OVSX_PAT: ${{ secrets.OVSX_PAT }}
+      TRUSTED_PUBLISHING: ${{ vars.MARKETPLACE_TRUSTED_PUBLISHING }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -26,27 +42,28 @@ jobs:
       - name: Check the tag matches package.json
         run: |
           version="$(node -p "require('./package.json').version")"
-          test "v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME does not match package.json version $version"; exit 1; }
+          test "v$version" = "$TAG" || { echo "Tag $TAG does not match package.json version $version"; exit 1; }
       - run: npm run typecheck
       - run: npm test
       - run: npm run package
       - name: Release notes from CHANGELOG.md
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          awk -v v="## $version" '$0 == v {on=1; next} /^## / && on {exit} on' CHANGELOG.md > notes.md
+          awk -v v="## ${TAG#v}" '$0 == v {on=1; next} /^## / && on {exit} on' CHANGELOG.md > notes.md
           cat notes.md
-      - name: Create GitHub release
+      - name: Create or update the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        # Re-running the workflow (e.g. after adding a token) updates the existing release.
         run: |
-          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" ./*.vsix --clobber
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" ./*.vsix --clobber
           else
-            gh release create "$GITHUB_REF_NAME" ./*.vsix --title "MarkLens ${GITHUB_REF_NAME}" --notes-file notes.md
+            gh release create "$TAG" ./*.vsix --title "MarkLens $TAG" --notes-file notes.md
           fi
-      - name: Publish to the VS Code Marketplace
-        if: env.VSCE_PAT != ''
+      - name: Publish to the VS Code Marketplace (Trusted Publishing)
+        if: env.TRUSTED_PUBLISHING == 'true'
+        run: npx vsce publish --packagePath ./*.vsix --oidc --skip-duplicate
+      - name: Publish to the VS Code Marketplace (token)
+        if: env.TRUSTED_PUBLISHING != 'true' && env.VSCE_PAT != ''
         run: npx vsce publish --packagePath ./*.vsix --skip-duplicate
       - name: Publish to Open VSX
         if: env.OVSX_PAT != ''

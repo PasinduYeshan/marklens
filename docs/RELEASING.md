@@ -6,29 +6,41 @@ Pushing a tag `vX.Y.Z` that matches the `version` in `package.json` runs [releas
 
 1. Type-checks, runs the unit tests and builds the VSIX.
 2. Creates the GitHub release for the tag (notes come from `CHANGELOG.md`) and attaches the VSIX. If the release already exists, it replaces the VSIX.
-3. Publishes to the VS Code Marketplace if the `VSCE_PAT` secret is set.
+3. Publishes to the VS Code Marketplace when Trusted Publishing is set up (or a `VSCE_PAT` secret exists).
 4. Publishes to Open VSX if the `OVSX_PAT` secret is set.
 
 Store uploads use `--skip-duplicate`, so re-running a release is safe.
 
 ## One-time setup
 
-### VS Code Marketplace
+### VS Code Marketplace: Trusted Publishing (recommended, no token)
 
-1. **Publisher.** `yeshandev` exists at <https://marketplace.visualstudio.com/manage>.
-2. **Azure DevOps organization.** Sign in at <https://dev.azure.com> with the **same Microsoft account** that owns the publisher, and create an organization if you don't have one. It can stay empty: it only issues the token.
-3. **Personal access token.** In Azure DevOps, open **User settings** (the icon next to your avatar) › **Personal access tokens** › **New Token**:
-   - Organization: **All accessible organizations**. A token limited to a single organization is rejected with a 401.
-   - Scopes: **Custom defined** › **Show all scopes** › **Marketplace** › **Manage**.
-   - Expiration: as long as you're comfortable with, for example 90 days. Note the date.
-4. **Check the token locally** (optional). The command asks for the token:
+GitHub Actions signs in to the Marketplace with OpenID Connect, so no Azure DevOps organization or token is involved. Microsoft is retiring the global Azure DevOps tokens the Marketplace used to need.
+
+1. Open <https://marketplace.visualstudio.com/manage>, choose the `yeshandev` publisher, then **Trusted Publishing** › **Create**:
+   - Policy name: `github-release`
+   - Repository owner: `PasinduYeshan`
+   - Repository: `marklens`
+   - Workflow: `release.yml`
+   - Environment: leave empty
+2. Turn it on for the workflow:
    ```bash
-   npx @vscode/vsce verify-pat yeshandev
+   gh variable set MARKETPLACE_TRUSTED_PUBLISHING --body true --repo PasinduYeshan/marklens
    ```
-5. **Store it in the repo.** The command asks for the token:
+3. Publish the latest tag. Go to **Actions › Release › Run workflow** and enter the tag (for example `v0.2.1`), or run:
    ```bash
-   gh secret set VSCE_PAT --repo PasinduYeshan/marklens
+   gh workflow run release.yml --repo PasinduYeshan/marklens -f tag=v0.2.1
    ```
+
+### VS Code Marketplace: token (alternative)
+
+Use this only if Trusted Publishing isn't available to you. You need an Azure DevOps personal access token with Organization **All accessible organizations** and the scope **Marketplace › Manage**, created with the same Microsoft account that owns the publisher. Store it with:
+
+```bash
+gh secret set VSCE_PAT --repo PasinduYeshan/marklens
+```
+
+The sign-in error `AADSTS16000 … does not exist in tenant 'Microsoft Services'` comes from the Azure Marketplace sign-in (app `0a2057a8-…`), which turns away personal Microsoft accounts that aren't members of its tenant. It isn't the VS Code Marketplace's own sign-in. Use the Trusted Publishing steps above instead.
 
 ### Open VSX (optional; used by VSCodium, Cursor, Windsurf and Gitpod)
 
@@ -53,10 +65,10 @@ Store uploads use `--skip-duplicate`, so re-running a release is safe.
    ```
 3. Follow the run under **Actions › Release**. The Marketplace takes a few minutes to verify a new version before it appears.
 
-If a tag was pushed before the tokens existed, re-run that tag's release instead of making a new version:
+If a tag was released before store publishing was set up, publish it with the current workflow instead of making a new version:
 
 ```bash
-gh run rerun <run-id> --repo PasinduYeshan/marklens
+gh workflow run release.yml --repo PasinduYeshan/marklens -f tag=vX.Y.Z
 ```
 
 ## After the first Marketplace release
@@ -68,6 +80,6 @@ code --uninstall-extension marklens.marklens
 code --install-extension yeshandev.marklens
 ```
 
-## Renewing the token
+## Renewing tokens
 
-Marketplace tokens expire. When publishing fails with a 401, create a new token (step 3) and run `gh secret set VSCE_PAT` again.
+Trusted Publishing has nothing to renew. A `VSCE_PAT` or `OVSX_PAT` token expires; when publishing fails with a 401, create a new one and set the secret again.
