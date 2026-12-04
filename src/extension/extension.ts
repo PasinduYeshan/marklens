@@ -26,6 +26,7 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('marklens.toggleToc', onActive((v) => v.command('toggleToc'))),
     vscode.commands.registerCommand('marklens.refresh', onActive((v) => v.refresh())),
     vscode.commands.registerCommand('marklens.edit', () => manager.edit()),
+    vscode.commands.registerCommand('marklens.editText', () => manager.edit(undefined, true)),
     vscode.commands.registerCommand('marklens.read', (uri?: vscode.Uri) => manager.read(asUri(uri))),
 
     // Internal commands used by the integration tests; not contributed to the palette.

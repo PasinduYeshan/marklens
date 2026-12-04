@@ -73,7 +73,7 @@ export type WebviewMessage =
   | { type: 'openSource'; line?: number }
   | { type: 'togglePin' }
   /** Edit the shown document: the reader tab becomes a text editor; a preview opens the source. */
-  | { type: 'edit' }
+  | { type: 'edit'; asText?: boolean }
   | { type: 'copy'; text: string; label?: string }
   | { type: 'save'; suggestedName: string; data: string; encoding: 'utf8' | 'base64'; filterName: string; extension: string }
   | { type: 'setting'; key: 'fontSize' | 'contentWidth' | 'tocVisible' | 'theme'; value: unknown }

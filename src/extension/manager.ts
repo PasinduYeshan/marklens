@@ -144,7 +144,7 @@ export class MarkLensManager implements ViewHost, vscode.Disposable {
    * available and chosen, otherwise the text editor at the line being read.
    * A side preview opens the source next to it instead.
    */
-  edit(view: MarkLensView | undefined = this.activeView): void {
+  edit(view: MarkLensView | undefined = this.activeView, asText = false): void {
     if (!view) return;
     const uri = view.currentUri;
     if (!uri) return;
@@ -157,7 +157,7 @@ export class MarkLensManager implements ViewHost, vscode.Disposable {
       const column = view.panel.viewColumn ?? vscode.ViewColumn.Active;
       const readerTab = findTab((input) => input instanceof vscode.TabInputCustom && input.viewType === READER_VIEW_TYPE, column, view.panel);
       let opened = false;
-      if (editsWithMarkdownEditor()) {
+      if (!asText && editsWithMarkdownEditor()) {
         try {
           await vscode.commands.executeCommand('vscode.openWith', uri, MARKDOWN_EDITOR_VIEW_TYPE, { viewColumn: column, preview: false });
           opened = true;

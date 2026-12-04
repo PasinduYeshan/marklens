@@ -607,7 +607,11 @@ window.addEventListener(
       e.preventDefault();
       e.stopPropagation();
     };
-    if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'e') {
+    if (mod && e.shiftKey && !e.altKey && e.key.toLowerCase() === 'v') {
+      // Like VS Code's own preview: ⌘⇧V / Ctrl+Shift+V goes to the plain text editor.
+      handled();
+      send({ type: 'edit', asText: true });
+    } else if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'e') {
       handled();
       send({ type: 'edit' });
     } else if (mod && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'f') {

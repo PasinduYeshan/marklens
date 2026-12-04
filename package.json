@@ -138,6 +138,12 @@
         "title": "Read in MarkLens",
         "category": "MarkLens",
         "icon": "$(book)"
+      },
+      {
+        "command": "marklens.editText",
+        "title": "Edit as Text",
+        "category": "MarkLens",
+        "icon": "$(go-to-file)"
       }
     ],
     "menus": {
@@ -232,6 +238,10 @@
         {
           "command": "marklens.read",
           "when": "editorLangId == markdown || activeCustomEditorId == vscode.markdown.editor"
+        },
+        {
+          "command": "marklens.editText",
+          "when": "marklens.active"
         }
       ]
     },
@@ -277,6 +287,18 @@
         "key": "ctrl+e",
         "mac": "cmd+e",
         "when": "marklens.editingFromReader && (editorTextFocus || activeCustomEditorId == vscode.markdown.editor)"
+      },
+      {
+        "command": "marklens.editText",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "marklens.active"
+      },
+      {
+        "command": "marklens.read",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "marklens.editingFromReader && editorTextFocus && !terminalFocus"
       }
     ],
     "configuration": {

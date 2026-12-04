@@ -144,6 +144,25 @@ const tests: [string, () => Promise<void>][] = [
     },
   ],
   [
+    'Edit as Text (Cmd/Ctrl+Shift+V) opens the text editor in place even when Edit uses the Markdown Editor',
+    async () => {
+      await vscode.commands.executeCommand('workbench.action.closeAllEditors');
+      const uri = file('reference/api.md');
+      await vscode.commands.executeCommand('vscode.openWith', uri, 'marklens.reader');
+      await waitFor('reader of api.md', async () => (await views()).find((x) => x.mode === 'reader' && x.stats?.uri.endsWith('/reference/api.md')));
+      const tabs = () => vscode.window.tabGroups.activeTabGroup.tabs;
+      await vscode.commands.executeCommand('marklens.editText');
+      await waitFor('text editor replaces the reader', async () =>
+        tabs().length === 1 && tabs()[0].input instanceof vscode.TabInputText ? true : undefined,
+      );
+      assert.equal(vscode.window.activeTextEditor?.document.uri.toString(), uri.toString());
+      await vscode.commands.executeCommand('marklens.read');
+      await waitFor('reader back', async () =>
+        tabs().length === 1 && tabs()[0].input instanceof vscode.TabInputCustom && (tabs()[0].input as vscode.TabInputCustom).viewType === 'marklens.reader' ? true : undefined,
+      );
+    },
+  ],
+  [
     'the reader opens a file without a source editor',
     async () => {
       await vscode.commands.executeCommand('workbench.action.closeAllEditors');

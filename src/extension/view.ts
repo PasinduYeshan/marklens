@@ -12,7 +12,7 @@ export interface ViewHost {
   openPinned(uri: vscode.Uri, fragment?: string): void;
   togglePin(view: MarkLensView): void;
   /** Switch to editing the shown document. */
-  edit(view: MarkLensView): void;
+  edit(view: MarkLensView, asText?: boolean): void;
   onViewFocus(view: MarkLensView): void;
   onViewDispose(view: MarkLensView): void;
 }
@@ -164,7 +164,7 @@ export class MarkLensView implements vscode.Disposable {
         case 'openSource':
           return await this.openSource(m.line);
         case 'edit':
-          return this.host.edit(this);
+          return this.host.edit(this, m.asText === true);
         case 'togglePin':
           return this.host.togglePin(this);
         case 'copy':

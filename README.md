@@ -17,7 +17,7 @@ MarkLens is a Markdown reader for VS Code, built for long technical documents: a
 - **Diagrams you can explore.** Every Mermaid diagram has its own zoom and pan, a full-panel view, fit and 1:1, and export to SVG or PNG. The page itself never zooms.
 - **Browse docs like a website.** Links to other Markdown files open in the reader, not in an editor. Back and Forward work like a browser and return you to where you were. Anchors, `../relative` paths, folder links (`docs/` opens `docs/README.md`) and `file.ts#L42` source links all work.
 - **Contents that follow you.** A right-hand table of contents highlights the section you're reading. You can collapse it, resize it and hide it. In narrow panels it becomes a drawer.
-- **Read and edit in one tab.** Press `⌘E` / `Ctrl+E` (or the pencil) to edit the document in the same tab, in VS Code's built-in Markdown Editor (formatted editing) or, if you prefer, the text editor at the line you were reading. Press `⌘E` again (or the book icon) to switch back.
+- **Read and edit in one tab.** Press `⌘E` / `Ctrl+E` (or the pencil) to edit the document in the same tab, in VS Code's built-in Markdown Editor (formatted editing) or, if you prefer, the text editor at the line you were reading. Press `⌘E` again (or the book icon) to switch back. `⌘⇧V` / `Ctrl+Shift+V` always toggles between the reader and the plain text editor, like VS Code's own preview.
 - **A standalone reader.** Open any Markdown file in MarkLens without its source editor: right-click › *Open in MarkLens Reader*, or *Open With…*. Pin a preview so it stays on one document.
 - **Find with context.** ⌘F / Ctrl+F highlights every match, including text inside diagrams. The table of contents shows how many matches each section has.
 - **Comfortable reading.** Measured line length, VS Code theme colors (light, dark and high contrast), syntax-highlighted code with copy buttons, and wide tables that scroll sideways. Text size and line width are one click away.
@@ -50,6 +50,7 @@ MarkLens is a Markdown reader for VS Code, built for long technical documents: a
 | Action | macOS | Windows / Linux |
 | --- | --- | --- |
 | Edit ⇄ read (same tab) | `⌘E` | `Ctrl+E` |
+| Text editor ⇄ read (same tab) | `⌘⇧V` | `Ctrl+Shift+V` |
 | Find in document | `⌘F` | `Ctrl+F` |
 | Back / Forward | `⌘[` / `⌘]`, mouse back/forward | `Alt+←` / `Alt+→`, mouse back/forward |
 | Toggle table of contents | `⌘⇧O` | `Ctrl+Shift+O` |
