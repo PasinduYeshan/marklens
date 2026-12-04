@@ -1,8 +1,8 @@
 {
   "name": "marklens",
-  "displayName": "MarkLens",
+  "displayName": "MarkLens Reader",
   "description": "A better way to read, explore, and navigate Markdown.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "publisher": "yeshandev",
   "license": "MIT",
   "repository": {
@@ -422,7 +422,7 @@
             "The plain text editor, opened at the line you were reading."
           ],
           "default": "markdownEditor",
-          "markdownDescription": "What **Edit** (`\u2318E` / `Ctrl+E`) in a MarkLens Reader opens, in the same tab. Press `\u2318E` again to return to the reader."
+          "markdownDescription": "What **Edit** (`⌘E` / `Ctrl+E`) in a MarkLens Reader opens, in the same tab. Press `⌘E` again to return to the reader."
         }
       }
     }

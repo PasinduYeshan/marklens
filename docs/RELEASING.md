@@ -1,6 +1,6 @@
 # Releasing MarkLens
 
-The extension ID is `yeshandev.marklens` (publisher `yeshandev`).
+The extension ID is `yeshandev.marklens` (publisher `yeshandev`). Its Marketplace display name is **MarkLens Reader**, because another publisher already uses "MarkLens" and the Marketplace requires display names to be unique. If `vsce publish` says an extension "already exists in the Marketplace", check the `displayName`, not the `name`.
 
 Pushing a tag `vX.Y.Z` that matches the `version` in `package.json` runs [release.yml](../.github/workflows/release.yml). The workflow:
 
