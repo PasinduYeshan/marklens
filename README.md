@@ -8,8 +8,8 @@ MarkLens is a Markdown reader for VS Code, built for long technical documents: a
 
 ## Install
 
-- **VS Code Marketplace:** search for *MarkLens Reader* in the Extensions view, or run `code --install-extension yeshandev.marklens`. ([Marketplace page](https://marketplace.visualstudio.com/items?itemName=yeshandev.marklens))
-- **Open VSX** (VSCodium, Cursor and others): [open-vsx.org/extension/yeshandev/marklens](https://open-vsx.org/extension/yeshandev/marklens).
+- **VS Code Marketplace:** search for *MarkLens Reader* in the Extensions view, or run `code --install-extension yeshandev.marklens-reader`. ([Marketplace page](https://marketplace.visualstudio.com/items?itemName=yeshandev.marklens-reader))
+- **Open VSX** (VSCodium, Cursor and others): [open-vsx.org/extension/yeshandev/marklens-reader](https://open-vsx.org/extension/yeshandev/marklens-reader).
 - **From a release:** download `marklens-<version>.vsix` from [GitHub Releases](https://github.com/PasinduYeshan/marklens/releases), then run `code --install-extension marklens-<version>.vsix`, or use *Extensions › … › Install from VSIX…*.
 
 ## Highlights

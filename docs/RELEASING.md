@@ -1,6 +1,6 @@
 # Releasing MarkLens
 
-The extension ID is `yeshandev.marklens` (publisher `yeshandev`). Its Marketplace display name is **MarkLens Reader**, because another publisher already uses "MarkLens" and the Marketplace requires display names to be unique. If `vsce publish` says an extension "already exists in the Marketplace", check the `displayName`, not the `name`.
+The extension ID is `yeshandev.marklens-reader` (publisher `yeshandev`) and its display name is **MarkLens Reader**. The Marketplace requires both the `name` and the `displayName` in `package.json` to be unique across all publishers, and another extension already uses `marklens` and "MarkLens". If `vsce publish` says an extension "already exists in the Marketplace", one of the two is taken.
 
 Pushing a tag `vX.Y.Z` that matches the `version` in `package.json` runs [release.yml](../.github/workflows/release.yml). The workflow:
 
@@ -73,11 +73,12 @@ gh workflow run release.yml --repo PasinduYeshan/marklens -f tag=vX.Y.Z
 
 ## After the first Marketplace release
 
-VSIX builds from before 0.2.1 used the placeholder ID `marklens.marklens`. Remove that copy so its commands don't clash with the Marketplace one, then install from the store:
+VSIX builds used the IDs `marklens.marklens` (before 0.2.1) and `yeshandev.marklens` (0.2.1 and 0.2.2). Remove those copies so their commands don't clash with the Marketplace one, then install from the store:
 
 ```bash
 code --uninstall-extension marklens.marklens
-code --install-extension yeshandev.marklens
+code --uninstall-extension yeshandev.marklens
+code --install-extension yeshandev.marklens-reader
 ```
 
 ## Renewing tokens

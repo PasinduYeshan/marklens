@@ -1,8 +1,13 @@
 # Changelog
 
+## 0.2.3
+
+- First release on the VS Code Marketplace, as **MarkLens Reader** with the ID `yeshandev.marklens-reader`. The Marketplace needs both to be unique, and another extension already uses "MarkLens" and `marklens`. Commands, settings and the reader itself are still called MarkLens.
+- If you installed a VSIX of 0.2.2 or earlier, uninstall it (`yeshandev.marklens` or `marklens.marklens`) before installing from the Marketplace.
+
 ## 0.2.2
 
-- First release on the VS Code Marketplace, listed as **MarkLens Reader** (`yeshandev.marklens`). The extension is still called MarkLens everywhere else.
+- Display name is now **MarkLens Reader**. Not published to the Marketplace.
 
 ## 0.2.1
 
