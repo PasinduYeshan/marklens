@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5
+
+- Images further down a document load when you scroll to them. Some never appeared before, most often in a document outside the open folder.
+
 ## 0.2.4
 
 - The editor title of a Markdown file has a MarkLens button, in place of the generic preview icon. Click it to preview to the side; `⌥`/`Alt`+click it to open the reader. The book icon now shows only when you're editing a document you opened in the reader.

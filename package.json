@@ -2,7 +2,7 @@
   "name": "marklens-reader",
   "displayName": "MarkLens Reader",
   "description": "A better way to read, explore, and navigate Markdown.",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "publisher": "yeshandev",
   "license": "MIT",
   "repository": {

@@ -20,7 +20,6 @@ export function decorate(root: ParentNode, ctx: DecorateContext): void {
 
 function resolveImage(img: HTMLImageElement, ctx: DecorateContext): void {
   const src = img.getAttribute('src') ?? '';
-  img.loading = 'lazy';
   img.decoding = 'async';
   if (!src || SCHEME_RE.test(src) || src.startsWith('//')) return;
   try {
