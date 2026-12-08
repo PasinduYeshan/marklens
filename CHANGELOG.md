@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.6
+
+- Images show in a document from a folder outside the open workspace when VS Code restores the preview after a restart or reload, and after you follow a link into another folder.
+- A pinned preview stays pinned after a restart.
+
 ## 0.2.5
 
 - Images further down a document load when you scroll to them. Some never appeared before, most often in a document outside the open folder.

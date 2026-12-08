@@ -35,9 +35,10 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('_marklens.back', () => manager.latest()?.back()),
 
     vscode.window.registerWebviewPanelSerializer(PREVIEW_VIEW_TYPE, {
-      async deserializeWebviewPanel(panel: vscode.WebviewPanel, state: PersistedState | undefined) {
+      // `state` is what the webview saved with setState; the reader's part is under `host`.
+      async deserializeWebviewPanel(panel: vscode.WebviewPanel, state: { host?: PersistedState } | undefined) {
         panel.webview.options = panelOptions();
-        manager.restorePreview(panel, state);
+        manager.restorePreview(panel, state?.host);
       },
     }),
 

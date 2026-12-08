@@ -397,7 +397,9 @@ export class MarkLensView implements vscode.Disposable {
   }
 
   private applyWebviewOptions(): void {
-    this.panel.webview.options = { enableScripts: true, enableCommandUris: false, localResourceRoots: this.roots };
+    // A new array: VS Code skips an update whose options equal the last ones, and it
+    // still holds the old array, which addRoot changed in place.
+    this.panel.webview.options = { enableScripts: true, enableCommandUris: false, localResourceRoots: [...this.roots] };
   }
 
   private post(message: HostMessage): void {
