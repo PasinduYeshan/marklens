@@ -32,6 +32,8 @@ function resolveImage(img: HTMLImageElement, ctx: DecorateContext): void {
 
 function wrapTable(table: HTMLTableElement): void {
   if (table.parentElement?.classList.contains('ml-table-scroll')) return;
+  // A table of screenshots shares the width instead of sizing each column to its image.
+  if ([...table.querySelectorAll('td, th')].some(isImageCell)) table.classList.add('ml-table-media');
   const wrap = el('div', 'ml-table-scroll');
   wrap.tabIndex = 0;
   wrap.setAttribute('role', 'region');
@@ -40,6 +42,10 @@ function wrapTable(table: HTMLTableElement): void {
   if (line) wrap.setAttribute('data-line', line);
   table.replaceWith(wrap);
   wrap.append(table);
+}
+
+function isImageCell(cell: Element): boolean {
+  return cell.querySelector('img') !== null && !cell.textContent?.trim();
 }
 
 function codeHeader(pre: HTMLElement): void {

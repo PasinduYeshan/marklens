@@ -34,3 +34,22 @@ describe('decorate images', () => {
     expect(image('screenshots/list.jpg').loading).not.toBe('lazy');
   });
 });
+
+describe('decorate tables', () => {
+  function table(html: string): HTMLTableElement {
+    const root = document.createElement('div');
+    root.innerHTML = html;
+    decorate(root, ctx);
+    return root.querySelector('table')!;
+  }
+
+  it('lays out a table of screenshots to share the width', () => {
+    const t = table('<table><tr><th>Form</th><th>Done</th></tr><tr><td><img alt="a" src="a.jpg"></td><td><img alt="b" src="b.jpg"></td></tr></table>');
+    expect(t.classList.contains('ml-table-media')).toBe(true);
+  });
+
+  it('leaves a table with an image beside text as it is', () => {
+    const t = table('<table><tr><td><img alt="ok" src="ok.png"> Ready</td><td>Text</td></tr></table>');
+    expect(t.classList.contains('ml-table-media')).toBe(false);
+  });
+});

@@ -227,6 +227,8 @@
   vertical-align: top;
   max-width: 48ch;
 }
+.ml-doc table.ml-table-media { width: 100%; table-layout: fixed; }
+.ml-doc table.ml-table-media th { white-space: normal; }
 .ml-doc th + th, .ml-doc td + td { border-left: 1px solid var(--ml-border); }
 .ml-doc tr:last-child > td { border-bottom: 0; }
 .ml-doc thead th {

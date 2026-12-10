@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7
+
+- A table of screenshots fits the reader: its columns share the width and the images shrink to fit, instead of the table scrolling sideways.
+
 ## 0.2.6
 
 - Images show in a document from a folder outside the open workspace when VS Code restores the preview after a restart or reload, and after you follow a link into another folder.
